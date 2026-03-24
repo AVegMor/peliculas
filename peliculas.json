@@ -1,0 +1,69 @@
+{
+  "peliculas": [
+    {
+      "id": 1,
+      "titulo": "El Padrino",
+      "año": 1972,
+      "genero": ["drama", "crimen"],
+      "director": "Francis Ford Coppola",
+      "puntuacion": 9.2,
+      "disponible": true,
+      "reparto": [
+        { "nombre": "Marlon Brando", "personaje": "Vito Corleone" },
+        { "nombre": "Al Pacino",     "personaje": "Michael Corleone" }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Pulp Fiction",
+      "año": 1994,
+      "genero": ["crimen", "thriller"],
+      "director": "Quentin Tarantino",
+      "puntuacion": 8.9,
+      "disponible": true,
+      "reparto": [
+        { "nombre": "John Travolta", "personaje": "Vincent Vega" },
+        { "nombre": "Uma Thurman",   "personaje": "Mia Wallace" }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Interestelar",
+      "año": 2014,
+      "genero": ["ciencia ficción", "drama"],
+      "director": "Christopher Nolan",
+      "puntuacion": 8.6,
+      "disponible": false,
+      "reparto": [
+        { "nombre": "Matthew McConaughey", "personaje": "Cooper" },
+        { "nombre": "Anne Hathaway",       "personaje": "Brand" }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Parásitos",
+      "año": 2019,
+      "genero": ["thriller", "comedia negra"],
+      "director": "Bong Joon-ho",
+      "puntuacion": 8.5,
+      "disponible": true,
+      "reparto": [
+        { "nombre": "Song Kang-ho",    "personaje": "Ki-taek" },
+        { "nombre": "Cho Yeo-jeong",   "personaje": "Choi Yeon-gyo" }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "El caballero oscuro",
+      "año": 2008,
+      "genero": ["acción", "drama"],
+      "director": "Christopher Nolan",
+      "puntuacion": 9.0,
+      "disponible": false,
+      "reparto": [
+        { "nombre": "Christian Bale", "personaje": "Bruce Wayne" },
+        { "nombre": "Heath Ledger",   "personaje": "El Joker" }
+      ]
+    }
+  ]
+}

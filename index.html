@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSONPath – 10 ejercicios interactivos</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px;
+      background: #f8f9fa;
+      line-height: 1.5;
+    }
+
+    h1 { color: #1a1a1a; font-size: 1.4rem; margin-bottom: 16px; }
+
+    .ejercicio {
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .ejercicio h3 {
+      color: #333;
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 50px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .resultado, .error {
+      padding: 10px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 4px;
+    }
+
+    .resultado {
+      background: #0a3d0a;
+      color: #90ee90;
+      border: 1px solid #4caf50;
+    }
+
+    .error {
+      color: #d32f2f;
+      background: #ffebee;
+      border: 1px solid #f44336;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      h1 { font-size: 1.2rem; }
+      .ejercicio { padding: 12px; }
+      textarea { font-size: 16px; }
+    }
+  </style>
+
+  <!-- Librería JSONPath -->
+  <script src="https://cdn.jsdelivr.net/npm/jsonpath-plus-browser@5.0.6/dist/index-browser-umd.min.js"></script>
+</head>
+<body>
+
+  <h1>🎬 JSONPath – 10 ejercicios interactivos</h1>
+  <p style="color: #666; font-size: 14px;">
+    Escribe la expresión JSONPath en cada textarea. El resultado aparece debajo en tiempo real.
+    <br>Usa <code>peliculas.json</code> (misma carpeta). Servidor local requerido.
+  </p>
+
+  <div class="ejercicio">
+    <h3>1. Array completo de películas</h3>
+    <textarea id="ej1"></textarea>
+    <div class="resultado" id="res1"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>2. Título primera película</h3>
+    <textarea id="ej2"></textarea>
+    <div class="resultado" id="res2"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>3. Año tercera película</h3>
+    <textarea id="ej3"></textarea>
+    <div class="resultado" id="res3"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>4. Primer actor primera película</h3>
+    <textarea id="ej4"></textarea>
+    <div class="resultado" id="res4"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>5. Todos los títulos</h3>
+    <textarea id="ej5"></textarea>
+    <div class="resultado" id="res5"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>6. Películas puntuación > 9</h3>
+    <textarea id="ej6"></textarea>
+    <div class="resultado" id="res6"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>7. Películas disponibles</h3>
+    <textarea id="ej7"></textarea>
+    <div class="resultado" id="res7"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>8. Títulos de películas > 9</h3>
+    <textarea id="ej8"></textarea>
+    <div class="resultado" id="res8"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>9. Todos los nombres de actores</h3>
+    <textarea id="ej9"></textarea>
+    <div class="resultado" id="res9"></div>
+  </div>
+
+  <div class="ejercicio">
+    <h3>10. Títulos que empiezan por "El"</h3>
+    <textarea id="ej10"></textarea>
+    <div class="resultado" id="res10"></div>
+  </div>
+
+  <script>
+    let datosJSON = null;
+
+    // Cargar peliculas.json
+    fetch('peliculas.json')
+      .then(r => r.json())
+      .then(datos => {
+        datosJSON = datos;
+        console.log("✅ JSON cargado");
+        actualizarTodos();
+      })
+      .catch(err => {
+        mostrarError("Error cargando peliculas.json: " + err.message);
+      });
+
+    function mostrarError(msg) {
+      for(let i=1; i<=10; i++) {
+        document.getElementById('res'+i).innerHTML = '❌ ' + msg;
+      }
+    }
+
+    function actualizarTodos() {
+      for(let i=1; i<=10; i++) {
+        actualizarEjercicio(i);
+      }
+    }
+
+    function actualizarEjercicio(num) {
+      const textarea = document.getElementById('ej'+num);
+      const resultado = document.getElementById('res'+num);
+      
+      const expr = textarea.value.trim();
+      
+      if (!datosJSON) {
+        resultado.textContent = "⏳ Cargando...";
+        return;
+      }
+      
+      if (expr === "") {
+        resultado.textContent = "💡 Escribe la expresión JSONPath";
+        return;
+      }
+      
+      try {
+        const res = JSONPath.JSONPath({ path: expr, json: datosJSON });
+        resultado.textContent = JSON.stringify(res, null, 2);
+        resultado.className = "resultado";
+      } catch (e) {
+        resultado.textContent = "❌ " + e.message;
+        resultado.className = "error";
+      }
+    }
+
+    // Event listeners para cada textarea
+    for(let i=1; i<=10; i++) {
+      document.getElementById('ej'+i).addEventListener('input', () => {
+        actualizarEjercicio(i);
+      });
+    }
+  </script>
+
+</body>
+</html>
